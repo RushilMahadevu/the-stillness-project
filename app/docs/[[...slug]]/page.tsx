@@ -69,6 +69,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: `${frontmatter.title} - ${Settings.title}`,
     description: frontmatter.description,
     keywords: frontmatter.keywords,
+    alternates: { canonical: `/docs/${pathName}` },
     ...(lastUpdated && {
       lastModified: new Date(lastUpdated).toISOString(),
     }),

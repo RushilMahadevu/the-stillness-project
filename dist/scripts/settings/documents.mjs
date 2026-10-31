@@ -1,63 +1,22 @@
 export const Documents = [
     {
-        title: "🎯 Project Overview",
+        title: "Project overview",
         href: "/project-overview",
-        heading: "About The Research",
+        heading: "The completed study",
     },
     {
-        spacer: true,
-    },
-    {
-        title: "🤝 How to Participate",
-        href: "/participation",
-        heading: "Get Involved",
-        items: [
-            {
-                title: "📝 Survey (4-6 minutes)",
-                href: "/survey",
-            },
-            {
-                title: "💬 Interview (15 minutes)",
-                href: "/interview",
-            },
-            {
-                title: "📋 Requirements",
-                href: "/requirements",
-            },
-        ],
-    },
-    {
-        spacer: true,
-    },
-    {
-        title: "📊 Study Details",
+        title: "Methodology",
         href: "/study-details",
-        heading: "Research Information",
         items: [
-            {
-                title: "💭 Interview Topics",
-                href: "/interview-topics",
-            },
-            {
-                title: "🔒 Privacy & Data",
-                href: "/privacy",
-            },
+            { title: "Survey topics", href: "/survey-topics" },
+            { title: "Privacy & data", href: "/privacy" },
         ],
     },
     {
-        spacer: true,
+        title: "Study status",
+        href: "/participation",
+        items: [{ title: "Survey archive", href: "/survey" }],
     },
-    {
-        title: "👨‍🎓 About the Researcher",
-        href: "/researcher",
-        heading: "Background",
-    },
-    {
-        spacer: true,
-    },
-    {
-        title: "📈 Updates",
-        href: "/updates",
-        heading: "Latest News",
-    },
+    { title: "About the researcher", href: "/researcher" },
+    { title: "Project record", href: "/updates" },
 ];

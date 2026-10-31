@@ -34,3 +34,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# planning
+PLAN.md
+PAPER.md
+PAPER_CURIEUX.md
+*.tex
+references.bib
+# Preserve the manuscript used by the report download.
+!PAPER.MD
+
+# The local response export contains optional contact information.
+/survey-data.csv

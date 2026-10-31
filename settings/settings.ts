@@ -1,28 +1,24 @@
 export const url = "https://the-stillness-project.vercel.app"
-export const siteicon = "/icon.png"
+export const siteicon = "/icon.svg"
 
 export const gtm = "GTM-XXXXXXX"
 export const gtmconnected = false
 
 export const sitename = "The Stillness Project"
 export const description =
-  "Independent academic research exploring cultural attitudes toward stillness, silence, and quiet moments in modern society. Join our study through interviews or surveys to share your perspective on stillness in today's connected world."
+  "A completed survey study of 109 respondents exploring stillness, productivity guilt, and digital distraction. Read the paper by Rushil Mahadevu and explore the findings."
 export const keywords = [
   "stillness research",
-  "silence study",
-  "cultural attitudes",
-  "academic research",
-  "quiet moments",
-  "modern society",
-  "research participation",
-  "interview study",
   "survey research",
-  "mindfulness",
-  "reflection",
+  "productivity guilt",
+  "digital distraction",
+  "Rushil Mahadevu",
+  "The Stillness Paradox",
 ]
-export const urlimage = "/images/og-image.png"
-export const imagealt = "The Stillness Project - Research on Stillness in Modern Society"
-export const twitterhandle = "@StillnessProject"
+export const urlimage = "/opengraph-image"
+export const imagealt =
+  "The Stillness Project - Research on Stillness in Modern Society"
+export const twitterhandle = ""
 
 export const companyname = "The Stillness Project"
 export const companylink = "https://the-stillness-project.vercel.app"

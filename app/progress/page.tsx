@@ -1,231 +1,113 @@
-interface StudyMetrics {
-  surveyResponses: number
-  interviewsCompleted: number
-  demographicDiversity: number
-  targetSurvey: number
-  targetInterviews: number
-  startDate: string
-  estimatedCompletion: string
-}
+import type { Metadata } from "next"
+import Link from "next/link"
 
-function MetricCard({ 
-  title, 
-  current, 
-  target, 
-  icon, 
-  unit = "",
-  description 
-}: {
-  title: string
-  current: number
-  target: number
-  icon: string
-  unit?: string
-  description: string
-}) {
-  const progress = Math.round((current / target) * 100)
-  
-  return (
-    <div className="bg-background border rounded-lg p-6">
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-3xl">{icon}</span>
-        <span className="text-sm text-muted-foreground">
-          {current}/{target}{unit}
-        </span>
-      </div>
-      <h3 className="text-lg font-semibold mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground mb-4">{description}</p>
-      
-      <div className="w-full bg-muted rounded-full h-3 mb-2">
-        <div 
-          className="bg-primary h-3 rounded-full transition-all duration-500 ease-out"
-          style={{ width: `${Math.min(progress, 100)}%` }}
-        />
-      </div>
-      <div className="flex justify-between items-center">
-        <span className="text-sm font-medium">{progress}% complete</span>
-        <span className="text-xs text-muted-foreground">
-          {target - current} remaining
-        </span>
-      </div>
-    </div>
-  )
-}
+import { study } from "@/lib/study"
+import { BarChart } from "@/components/research/bar-chart"
 
-function TimelinePhase({ 
-  title, 
-  date, 
-  status, 
-  description 
-}: {
-  title: string
-  date: string
-  status: 'completed' | 'active' | 'upcoming'
-  description: string
-}) {
-  const statusConfig = {
-    completed: { color: 'bg-green-500', pulse: false },
-    active: { color: 'bg-primary', pulse: true },
-    upcoming: { color: 'bg-muted', pulse: false }
-  }
-  
-  const config = statusConfig[status]
-  
-  return (
-    <div className="flex items-start gap-4 pb-8">
-      <div className={`flex-shrink-0 w-4 h-4 rounded-full mt-2 ${config.color} ${config.pulse ? 'animate-pulse' : ''}`} />
-      <div className="flex-1">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-          <h3 className="font-semibold">{title}</h3>
-          <span className="text-sm text-muted-foreground">{date}</span>
-        </div>
-        <p className="text-muted-foreground">{description}</p>
-      </div>
-    </div>
-  )
+export const metadata: Metadata = {
+  title: "Findings & Data | The Stillness Project",
+  description:
+    "Verified descriptive findings from 109 survey responses, with sample details and limitations.",
+  alternates: { canonical: "/progress" },
 }
-
-export default function Progress() {
-  const metrics: StudyMetrics = {
-    surveyResponses: 105,
-    interviewsCompleted: 1,
-    demographicDiversity: 100,
-    targetSurvey: 150,
-    targetInterviews: 15,
-    startDate: "July 2025",
-    estimatedCompletion: "September 2025" 
-  }
-  
-  const phases = [
-    {
-      title: 'Study Launch',
-      date: 'July 2025',
-      status: 'completed' as const,
-      description: 'Website launch, ethics approval, and recruitment materials finalized'
-    },
-    {
-      title: 'Active Data Collection',
-      date: 'Aug-Sep 2025',
-      status: 'active' as const,
-      description: 'Conducting interviews and collecting survey responses from diverse participants'
-    },
-    {
-      title: 'Data Analysis',
-      date: 'Oct 2025',
-      status: 'upcoming' as const,
-      description: 'Analyzing interview transcripts and survey data using thematic analysis'
-    },
-    {
-      title: 'Results & Publication',
-      date: 'Nov 2025',
-      status: 'upcoming' as const,
-      description: 'Final report completion and sharing findings with participants and community'
-    }
-  ]
-  
-  const overallProgress = Math.round(
-    ((metrics.surveyResponses / metrics.targetSurvey) * 0.6 + 
-     (metrics.interviewsCompleted / metrics.targetInterviews) * 0.4) * 100
-  )
-  
+export default function Findings() {
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">Research Progress</h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Follow along as we explore the role of stillness in modern life through community voices and experiences.
+    <div className="research-site">
+      <header className="page-intro">
+        <p className="eyebrow">The completed study / Findings & data</p>
+        <h1>
+          A closer look
+          <br />
+          at the <em>responses.</em>
+        </h1>
+        <p>
+          109 responses to a 23-question survey. Every percentage below uses all
+          109 respondents as its denominator and is rounded to one decimal
+          place.
         </p>
-      </div>
-      
-      {/* Overall Progress Banner */}
-      <div className="bg-primary text-primary-foreground rounded-lg p-6 mb-12 text-center">
-        <h2 className="text-2xl font-bold mb-2">Overall Study Progress</h2>
-        <div className="text-5xl font-bold mb-2">{overallProgress}%</div>
-        <p className="opacity-90">
-          Started {metrics.startDate} • Estimated completion {metrics.estimatedCompletion}
-        </p>
-      </div>
-      
-      {/* Key Metrics */}
-      <div className="grid md:grid-cols-3 gap-6 mb-12">
-        <MetricCard 
-          title="Survey Responses"
-          current={metrics.surveyResponses}
-          target={metrics.targetSurvey}
-          icon="📊"
-          description="Anonymous online surveys capturing diverse perspectives on stillness"
-        />
-        <MetricCard 
-          title="In-Depth Interviews"
-          current={metrics.interviewsCompleted}
-          target={metrics.targetInterviews}
-          icon="🎤"
-          description="One-on-one conversations exploring personal relationships with quiet"
-        />
-        <MetricCard 
-          title="Demographic Diversity"
-          current={metrics.demographicDiversity}
-          target={100}
-          icon="🌍"
-          unit="%"
-          description="Representation across age groups, backgrounds, and life experiences"
-        />
-      </div>
-      
-      {/* Participation Impact */}
-      <div className="bg-muted/50 rounded-lg p-8 mb-12">
-        <h2 className="text-2xl font-semibold mb-4 text-center">Your Voice Matters</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="font-semibold mb-3 flex items-center gap-2">
-              <span className="text-green-500">✓</span>
-              What We&apos;re Learning
-            </h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• Diverse definitions of &quot;stillness&quot; across age groups</li>
-              <li>• Impact of technology on quiet moment practices</li>
-              <li>• Cultural differences in approaches to silence</li>
-              <li>• Barriers and facilitators to finding stillness</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold mb-3 flex items-center gap-2">
-              <span className="text-blue-500">→</span>
-              Still Needed
-            </h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• More voices from rural/urban environments</li>
-              <li>• Parents and caregivers perspectives</li>
-              <li>• Working professionals in high-stress roles</li>
-              <li>• International and multicultural viewpoints</li>
-            </ul>
-          </div>
+      </header>
+      <section className="finding-grid study-section">
+        {study.findings.map((f) => (
+          <article className="finding" key={f.label}>
+            <p className="finding-number">{f.value}</p>
+            <h2>{f.label}</h2>
+            <p>{f.detail}</p>
+            <span className="finding-count">{f.count} / 109 responses</span>
+          </article>
+        ))}
+      </section>
+      <section className="study-section study-split">
+        <div>
+          <p className="eyebrow">01 / Barriers</p>
+          <h2>What makes stillness difficult?</h2>
+          <p className="section-intro">
+            Respondents selected their biggest barrier. Technology and
+            distractions led the responses, but no single category represented a
+            majority.
+          </p>
         </div>
-      </div>
-      
-      {/* Research Timeline */}
-      <div className="mb-12">
-        <h2 className="text-2xl font-semibold mb-8">Research Timeline</h2>
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-2 top-0 bottom-0 w-0.5 bg-border"></div>
-          
-          {phases.map((phase, index) => (
-            <TimelinePhase key={index} {...phase} />
-          ))}
+        <BarChart rows={study.barriers} label="Biggest barrier to stillness" />
+      </section>
+      <section className="study-section study-split">
+        <div>
+          <p className="eyebrow">02 / The sample</p>
+          <h2>Whose experiences are represented?</h2>
+          <p className="section-intro">
+            53 respondents were ages 14–25. Only nine were 51 or older, so
+            comparisons involving older groups require particular caution.
+          </p>
+          <p className="data-note">
+            49 students · 38 technology / healthcare / education / business
+            professionals · 11 retired / unemployed · 6 creative / arts /
+            service · 5 other.
+          </p>
         </div>
-      </div>
-      
-      {/* Transparency Note */}
-      <div className="border-l-4 border-primary pl-6 py-4 bg-primary/5 rounded-r-lg">
-        <h3 className="font-semibold mb-2">Research Transparency</h3>
-        <p className="text-sm text-muted-foreground">
-          Progress updates are shared regularly to maintain transparency and accountability. 
-          All data collection follows ethical guidelines with participant privacy as our top priority. 
-          Final results will be made available to all participants and the broader community.
+        <BarChart rows={study.ages} label="Respondent age groups" />
+      </section>
+      <section className="study-section study-split">
+        <div>
+          <p className="eyebrow">03 / Idea generation</p>
+          <h2>
+            Two different questions.
+            <br />
+            Two different findings.
+          </h2>
+        </div>
+        <div className="reading-copy">
+          <p>
+            <strong>50.5% (55 of 109)</strong> selected unrelated activities,
+            routine tasks, or walking/exercise as when their best ideas
+            typically arise. Another 12 selected “when quiet and still”;
+            including that category brings the total to{" "}
+            <strong>61.5% (67 of 109)</strong>.
+          </p>
+          <p>
+            <strong>68.8% (75 of 109)</strong> answered yes, once or more, to
+            the separate question about an important personal insight arising
+            from stillness. It is not the percentage for best ideas during
+            routine or unrelated activities.
+          </p>
+        </div>
+      </section>
+      <section className="study-section reading-copy">
+        <p className="eyebrow">04 / Interpretation</p>
+        <h2>What the survey can tell us</h2>
+        <p>
+          This is a voluntary, self-selected sample using self-reported answers.
+          It is not population-representative. Responses capture recollections
+          and perceptions rather than measured screen use, cognition, or brain
+          activity.
         </p>
-      </div>
+        <p>
+          These descriptive results cannot establish causality or demonstrate
+          statistically significant differences between generations. Open-ended
+          answers add context, but they are survey reflections rather than
+          interview evidence.
+        </p>
+        <Link className="text-link" href="/report">
+          Read the paper and source notes →
+        </Link>
+      </section>
     </div>
   )
 }

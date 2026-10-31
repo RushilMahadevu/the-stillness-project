@@ -1,4 +1,28 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
-
+const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/docs",
+        destination: "/docs/project-overview",
+        permanent: true,
+      },
+      {
+        source: "/docs/participation/interview",
+        destination: "/docs/participation",
+        permanent: true,
+      },
+      {
+        source: "/docs/participation/requirements",
+        destination: "/docs/participation",
+        permanent: true,
+      },
+      {
+        source: "/docs/study-details/interview-topics",
+        destination: "/docs/study-details/survey-topics",
+        permanent: true,
+      },
+    ]
+  },
+}
 export default nextConfig

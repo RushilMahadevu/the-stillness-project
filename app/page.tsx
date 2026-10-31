@@ -1,114 +1,141 @@
-import { Link } from "lib/transition"
-import { buttonVariants } from "@/components/ui/button"
+import Link from "next/link"
+
+import { study } from "@/lib/study"
+import { BarChart } from "@/components/research/bar-chart"
+import { SectionHeading } from "@/components/research/section-heading"
 
 export default function Home() {
   return (
-    <div className="relative">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-accent/10 -z-10" />
-      
-      {/* Hero Section */}
-      <section className="flex min-h-[88vh] flex-col items-center justify-center px-4 py-16 text-center">
-        {/* Study badge */}
-        <div className="mb-6 inline-flex items-center rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm text-muted-foreground backdrop-blur-sm">
-          <span className="mr-2 h-2 w-2 rounded-full bg-green-500"></span>
-          Active Research Study • July - November 2025
-        </div>
-
-        <h1 className="mb-8 max-w-5xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl">
-          In a world of{" "}
-          <span className="relative">
-            <span className="text-muted-foreground line-through decoration-2 decoration-destructive/60">
-              noise
+    <div className="research-site">
+      <section className="study-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" /> A completed survey study
+          </p>
+          <h1>
+            Making room
+            <br />
+            for <em>stillness.</em>
+          </h1>
+          <p className="hero-description">
+            What happens when we stop being productive? A study of quiet
+            moments, digital distraction, and the pressure to keep going.
+          </p>
+          <div className="study-actions">
+            <Link className="study-button" href="/report">
+              Read the paper <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" href="/progress">
+              Explore the findings <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <p className="hero-credit">
+            Independent research by Rushil Mahadevu
+            <br />
+            <span>
+              109 survey responses · Analysis complete · Paper written
             </span>
-          </span>
-          ,<br />
-          what is left{" "}
-          <span className="bg-gradient-to-r from-primary via-primary to-primary/80 bg-clip-text text-transparent">
-            unsaid
-          </span>
-          ?
-        </h1>
-
-        <p className="mb-4 max-w-3xl text-xl text-muted-foreground sm:text-2xl lg:text-3xl font-light leading-relaxed">
-          A research project exploring how we experience quiet moments in our busy world
-        </p>
-
-        <p className="mb-12 max-w-2xl text-base text-muted-foreground/80">
-          Independent academic research studying cultural attitudes toward stillness, silence, and reflection across different communities and generations.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="mb-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
-          <Link
-            href="https://forms.gle/G3FbndqjLWZeeJx56"
-            className={buttonVariants({
-              className: "px-12 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105",
-              size: "lg"
-            })}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            📝 Take Survey (4-6 min)
-          </Link>
-          <Link
-            href="https://koalendar.com/e/the-stillness-project"
-            className={buttonVariants({
-              variant: "outline",
-              className: "px-10 py-4 text-lg border-2 hover:bg-accent/50 transition-all duration-300",
-              size: "lg"
-            })}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            💬 Schedule Interview (15 min)
-          </Link>
+          </p>
         </div>
-
-        {/* Learn more section */}
-        <div className="space-y-4">
-          <Link
-            href="/docs/project-overview"
-            className="group inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-          >
-            Learn more about the project
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </Link>
-          
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
-            <Link href="/docs/participation" className="hover:text-foreground transition-colors">
-              How to Participate
+        <div className="stillness-art" aria-hidden="true">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit orbit-three" />
+          <div className="orbit orbit-four" />
+          <div className="quiet-center" />
+          <span className="art-caption">
+            A little less input.
+            <br />A little more space.
+          </span>
+        </div>
+      </section>
+      <section className="study-section findings-section" id="findings">
+        <SectionHeading
+          number="01 / The findings"
+          title="We value quiet. Rest can still feel difficult."
+        >
+          Patterns from this group of respondents offer a starting point for
+          understanding that tension.
+        </SectionHeading>
+        <div className="finding-grid">
+          {study.findings.map((f) => (
+            <article className="finding" key={f.label}>
+              <p className="finding-number">{f.value}</p>
+              <h3>{f.label}</h3>
+              <p>{f.detail}</p>
+              <span className="finding-count">
+                {f.count} of 109 respondents
+              </span>
+            </article>
+          ))}
+        </div>
+        <p className="data-note">
+          Descriptive results from a voluntary, self-selected sample. These
+          percentages describe the respondents, not the general population.
+        </p>
+      </section>
+      <section className="study-section study-split">
+        <SectionHeading
+          number="02 / The tension"
+          title="What gets in the way of doing less?"
+        >
+          Technology was the most frequently selected single barrier. Guilt,
+          responsibilities, time, and surroundings also shaped respondents’
+          experiences.
+        </SectionHeading>
+        <BarChart
+          rows={study.barriers.slice(0, 5)}
+          label="Most frequently selected barriers"
+        />
+      </section>
+      <section className="study-section approach-section">
+        <SectionHeading
+          number="03 / The approach"
+          title="One survey. Many ways of experiencing quiet."
+        />
+        <div className="approach-grid">
+          <div>
+            <span className="eyebrow">The method</span>
+            <h3>Numbers and written reflections</h3>
+            <p>
+              A 23-question online survey combined categorical questions, rating
+              scales, and open-ended prompts. The completed analysis focuses on
+              survey responses.
+            </p>
+            <Link className="text-link" href="/docs/study-details">
+              Read the methodology →
             </Link>
-            <span>•</span>
-            <Link href="/docs/study-details" className="hover:text-foreground transition-colors">
-              Study Details
-            </Link>
-            <span>•</span>
-            <Link href="/docs/researcher" className="hover:text-foreground transition-colors">
-              About the Researcher
+          </div>
+          <div>
+            <span className="eyebrow">The scope</span>
+            <h3>An exploratory student project</h3>
+            <p>
+              109 people responded, with ages ranging from 14 to 66+. The study
+              describes experiences and recurring themes; it does not establish
+              what causes them.
+            </p>
+            <Link className="text-link" href="/progress">
+              See the sample and limitations →
             </Link>
           </div>
         </div>
       </section>
-
-      {/* Stats or highlights section */}
-      <section className="border-t bg-accent/5 py-12">
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-            <div className="space-y-2">
-              <div className="text-2xl font-bold text-primary">4-6 min</div>
-              <div className="text-sm text-muted-foreground">Quick survey participation</div>
-            </div>
-            <div className="space-y-2">
-              <div className="text-2xl font-bold text-primary">15 min</div>
-              <div className="text-sm text-muted-foreground">Optional interview session</div>
-            </div>
-            <div className="space-y-2">
-              <div className="text-2xl font-bold text-primary">100% Anonymous</div>
-              <div className="text-sm text-muted-foreground">Your privacy is protected</div>
-            </div>
-          </div>
-        </div>
+      <section className="paper-feature">
+        <p className="eyebrow">The written paper</p>
+        <h2>
+          The Stillness
+          <br />
+          <em>Paradox.</em>
+        </h2>
+        <p>
+          Productivity Guilt, Digital Friction, and Solitude Across Generations
+        </p>
+        <Link className="study-button" href="/report">
+          Read the research <span aria-hidden="true">↗</span>
+        </Link>
+        <span className="paper-status">
+          Study concluded. Participation is closed.
+        </span>
       </section>
     </div>
   )
