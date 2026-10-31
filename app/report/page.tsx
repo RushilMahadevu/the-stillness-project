@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
 import { study } from "@/lib/study"
@@ -89,20 +90,38 @@ export default function Report() {
           <h2 id="paper-reader-title">The Curieux paper</h2>
           <p>September 2026 · 9 pages · PDF</p>
         </div>
-        <iframe
-          src="/papers/the-stillness-paradox-curieux.pdf"
-          title="The Stillness Paradox — Curieux paper PDF"
-          loading="lazy"
-        />
+        <a
+          className="paper-preview"
+          href="/papers/the-stillness-paradox-curieux.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the complete nine-page Curieux paper PDF"
+        >
+          <Image
+            src="/papers/the-stillness-paradox-curieux-preview.png"
+            alt="First page of The Stillness Paradox, the Curieux paper by Rushil Mahadevu"
+            width={928}
+            height={1200}
+            sizes="(max-width: 760px) 100vw, 700px"
+          />
+        </a>
         <p className="data-note">
-          If the document does not display in your browser,{" "}
+          Preview of page 1.{" "}
           <a
             className="text-link"
             href="/papers/the-stillness-paradox-curieux.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
-            open the PDF directly ↗
+            Read the complete nine-page PDF ↗
+          </a>{" "}
+          or{" "}
+          <a
+            className="text-link"
+            href="/papers/the-stillness-paradox-curieux.pdf"
+            download
+          >
+            download a copy ↓
           </a>
           .
         </p>

@@ -1153,14 +1153,23 @@ summary:focus-visible {
   font-size: 12px;
   color: var(--muted-foreground);
 }
-.paper-reader iframe {
+.paper-preview {
   display: block;
-  width: 100%;
-  height: min(80vh, 950px);
-  min-height: 460px;
+  max-width: 700px;
+  margin-inline: auto;
   border: 1px solid var(--border);
   background: white;
 }
+.paper-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paper-preview:hover {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
 .source-note details {
   margin-top: 16px;
 }
