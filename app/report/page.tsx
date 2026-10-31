@@ -49,7 +49,7 @@ export default function Report() {
   return (
     <div className="research-site">
       <header className="page-intro report-intro">
-        <p className="eyebrow">Research paper / Completed survey study</p>
+        <p className="eyebrow">Curieux paper / Completed survey study</p>
         <h1>
           The Stillness
           <br />
@@ -64,31 +64,70 @@ export default function Report() {
           <span>109 survey responses</span>
         </div>
         <div className="study-actions">
-          <a className="study-button" href="/report/manuscript" download>
-            Download manuscript (.md) ↓
+          <a
+            className="study-button"
+            href="/papers/the-stillness-paradox-curieux.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the Curieux paper (PDF) ↗
+          </a>
+          <a
+            className="text-link"
+            href="/papers/the-stillness-paradox-curieux.pdf"
+            download
+          >
+            Download PDF ↓
           </a>
           <Link className="text-link" href="/progress">
             View verified findings →
           </Link>
         </div>
       </header>
+      <section className="paper-reader" aria-labelledby="paper-reader-title">
+        <div className="paper-reader-heading">
+          <h2 id="paper-reader-title">The Curieux paper</h2>
+          <p>September 2026 · 9 pages · PDF</p>
+        </div>
+        <iframe
+          src="/papers/the-stillness-paradox-curieux.pdf"
+          title="The Stillness Paradox — Curieux paper PDF"
+          loading="lazy"
+        />
+        <p className="data-note">
+          If the document does not display in your browser,{" "}
+          <a
+            className="text-link"
+            href="/papers/the-stillness-paradox-curieux.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            open the PDF directly ↗
+          </a>
+          .
+        </p>
+      </section>
       <aside className="source-note">
-        <p className="eyebrow">A note on this edition</p>
+        <p className="eyebrow">About the paper and web summary</p>
         <p>
-          This page is a survey-focused web summary of the supplied manuscript.
-          The study has concluded and a paper has been written; journal
-          publication and peer review are not confirmed.
+          The PDF above is the supplied Curieux paper, preserved unchanged. It
+          lists The Curieux Review as its target journal. Journal acceptance and
+          peer review are not confirmed. The text below is a descriptive web
+          summary of the survey study.
         </p>
-        <p>
-          The downloadable manuscript is preserved as supplied. Its claim that
-          68.8% had their best ideas during routine tasks, unrelated activities,
-          or walking differs from the CSV, which gives 50.5% for those
-          categories. Its screen-use figure also differs: the CSV gives 80 of
-          109 (73.4%) for three or more non-work hours, rather than 81 (74.3%).
-          The manuscript’s stronger causal and neurological interpretations also
-          go beyond what this survey can establish. This web summary uses the
-          checked counts and a descriptive interpretation.
-        </p>
+        <details>
+          <summary>Survey calculation notes</summary>
+          <p>
+            The web findings use counts checked against the 109-row survey
+            export. For non-work device use of three or more hours, the CSV
+            gives 80 responses (73.4%); the PDF reports 74.3%. The best-ideas
+            question gives 50.5% for routine tasks, unrelated activities, or
+            walking, or 61.5% including “when quiet and still.” The separate
+            personal-insight question gives 68.8%. These questions should be
+            distinguished. The survey is descriptive and does not establish
+            causal or neurological effects.
+          </p>
+        </details>
       </aside>
       <div className="report-layout">
         <nav className="report-toc" aria-label="Paper sections">
@@ -109,7 +148,7 @@ export default function Report() {
           <section id="source">
             <h2>Source & citation</h2>
             <p>
-              Source: the project’s supplied manuscript and 109-row survey CSV.
+              Source: the supplied Curieux paper PDF and 109-row survey CSV.
               Only aggregate results appear on this site. The raw export
               includes contact information and is not offered as a public
               download.
@@ -119,9 +158,8 @@ export default function Report() {
               Research manuscript.
             </blockquote>
             <p>
-              The original manuscript includes the author’s literature
-              references. No DOI, journal acceptance, or publication date is
-              asserted here.
+              The Curieux paper PDF includes the author’s literature references.
+              No DOI, journal acceptance, or publication date is asserted here.
             </p>
           </section>
         </article>

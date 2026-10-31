@@ -41,8 +41,9 @@ PAPER.md
 PAPER_CURIEUX.md
 *.tex
 references.bib
-# Preserve the manuscript used by the report download.
-!PAPER.MD
+# All alternate manuscripts and source exports remain local.
+PAPER.MD
+/*.pdf
 
 # The local response export contains optional contact information.
 /survey-data.csv

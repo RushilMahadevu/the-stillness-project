@@ -6,9 +6,9 @@ The site presents a survey-focused paper summary, verified aggregate findings, m
 
 ## Source notes
 
-- `PAPER.MD` is the supplied manuscript, preserved unchanged and offered as a Markdown download.
+- `public/papers/the-stillness-paradox-curieux.pdf` is the supplied Curieux paper, preserved byte for byte and available to read or download. Alternate drafts remain local and are not served.
 - `survey-data.csv` is the local source export and contains an optional contact field. It must not be copied into public assets or offered for download.
-- `lib/study.ts` contains the public aggregate counts. The manuscript’s idea-generation and screen-use percentages differ from the CSV; the site explicitly documents the correction.
+- `lib/study.ts` contains the public aggregate counts. The paper’s idea-generation and screen-use percentages differ from the CSV; the site explicitly documents the correction.
 - Former interview and recruitment routes redirect to the completed-study documentation.
 
 ## Development

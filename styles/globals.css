@@ -1133,3 +1133,41 @@ summary:focus-visible {
   padding-bottom: 5px;
   margin-bottom: -7px;
 }
+
+.paper-reader {
+  margin-bottom: 48px;
+}
+.paper-reader-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.paper-reader-heading h2 {
+  font-size: 30px;
+  margin: 0;
+}
+.paper-reader-heading p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.paper-reader iframe {
+  display: block;
+  width: 100%;
+  height: min(80vh, 950px);
+  min-height: 460px;
+  border: 1px solid var(--border);
+  background: white;
+}
+.source-note details {
+  margin-top: 16px;
+}
+.source-note summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.source-note details p {
+  margin-top: 12px;
+}

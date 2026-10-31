@@ -3,6 +3,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/report/manuscript",
+        destination: "/papers/the-stillness-paradox-curieux.pdf",
+        permanent: true,
+      },
+      {
         source: "/docs",
         destination: "/docs/project-overview",
         permanent: true,
