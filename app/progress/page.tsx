@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { study } from "@/lib/study"
+import { PixelIcon } from "@/components/ui/pixel-icon"
 import { BarChart } from "@/components/research/bar-chart"
 
 export const metadata: Metadata = {
@@ -13,45 +14,50 @@ export const metadata: Metadata = {
 export default function Findings() {
   return (
     <div className="research-site">
-      <header className="page-intro">
-        <p className="eyebrow">The completed study / Findings & data</p>
-        <h1>
-          A closer look
-          <br />
-          at the <em>responses.</em>
-        </h1>
-        <p>
-          109 responses to a 23-question survey. Every percentage below uses all
-          109 respondents as its denominator and is rounded to one decimal
-          place.
-        </p>
-      </header>
-      <section className="finding-grid study-section">
-        {study.findings.map((f) => (
-          <article className="finding" key={f.label}>
-            <p className="finding-number">{f.value}</p>
-            <h2>{f.label}</h2>
-            <p>{f.detail}</p>
-            <span className="finding-count">{f.count} / 109 responses</span>
-          </article>
-        ))}
-      </section>
-      <section className="study-section study-split">
+      <div className="blue-screen interior-screen findings-opening">
+        <header className="page-intro">
+          <h1>Findings &amp; data</h1>
+          <p>
+            {study.respondents} people answered the survey. Percentages are
+            rounded to one decimal place.
+          </p>
+          <a className="text-link" href="#barriers">
+            See the breakdown <PixelIcon name="arrow-right" />
+          </a>
+        </header>
+        <section className="window-frame" aria-labelledby="highlights">
+          <header className="window-titlebar">
+            <h2 id="highlights">
+              <PixelIcon name="chart-line" /> Survey highlights
+            </h2>
+          </header>
+          <div className="window-screen finding-readout">
+            {study.findings.map((finding) => (
+              <article className="finding" key={finding.label}>
+                <p className="finding-number">{finding.value}</p>
+                <h3>{finding.label}</h3>
+                <p>{finding.detail}</p>
+                <span className="finding-count">
+                  {finding.count} of {study.respondents} responses
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+      <section className="study-section study-split" id="barriers">
         <div>
-          <p className="eyebrow">01 / Barriers</p>
-          <h2>What makes stillness difficult?</h2>
+          <h2>Barriers to stillness</h2>
           <p className="section-intro">
-            Respondents selected their biggest barrier. Technology and
-            distractions led the responses, but no single category represented a
-            majority.
+            Each person picked one barrier. Technology and distractions was the
+            most common answer, chosen by 33 people.
           </p>
         </div>
         <BarChart rows={study.barriers} label="Biggest barrier to stillness" />
       </section>
       <section className="study-section study-split">
         <div>
-          <p className="eyebrow">02 / The sample</p>
-          <h2>Whose experiences are represented?</h2>
+          <h2>Who took the survey</h2>
           <p className="section-intro">
             53 respondents were ages 14–25. Only nine were 51 or older, so
             comparisons involving older groups require particular caution.
@@ -66,12 +72,7 @@ export default function Findings() {
       </section>
       <section className="study-section study-split">
         <div>
-          <p className="eyebrow">03 / Idea generation</p>
-          <h2>
-            Two different questions.
-            <br />
-            Two different findings.
-          </h2>
+          <h2>Ideas and insights</h2>
         </div>
         <div className="reading-copy">
           <p>
@@ -90,19 +91,15 @@ export default function Findings() {
         </div>
       </section>
       <section className="study-section reading-copy">
-        <p className="eyebrow">04 / Interpretation</p>
-        <h2>What the survey can tell us</h2>
+        <h2>Survey limits</h2>
         <p>
-          This is a voluntary, self-selected sample using self-reported answers.
-          It is not population-representative. Responses capture recollections
-          and perceptions rather than measured screen use, cognition, or brain
-          activity.
+          People chose to take the survey and reported their own experiences.
+          The results describe this group. Screen time came from respondents’
+          estimates.
         </p>
         <p>
-          These descriptive results cannot establish causality or demonstrate
-          statistically significant differences between generations. Open-ended
-          answers add context, but they are survey reflections rather than
-          interview evidence.
+          The survey cannot show cause and effect or establish differences
+          between generations. Written comments came from the survey.
         </p>
         <Link className="text-link" href="/report">
           Read the paper and source notes →

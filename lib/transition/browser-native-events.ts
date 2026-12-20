@@ -34,6 +34,10 @@ export function useBrowserNativeTransitions() {
     }
 
     const onPopState = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return
+      }
+
       let pendingViewTransitionResolve: () => void
 
       const pendingViewTransition = new Promise<void>((resolve) => {

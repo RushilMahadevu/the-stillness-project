@@ -2,11 +2,12 @@
 
 A completed survey study by Rushil Mahadevu exploring stillness, productivity guilt, and digital distraction. The study analyzed 109 responses to a 23-question online survey. Analysis is complete and a paper has been written; participation is closed.
 
-The site presents a survey-focused paper summary, verified aggregate findings, methodology, and privacy information. It does not claim journal publication or peer review.
+The Curieux Review published the paper in December 2026, Issue 14, Part 3, pages 240–247. The site links to the published article and presents a summary, verified aggregate findings, methodology, and privacy information.
 
 ## Source notes
 
-- `public/papers/the-stillness-paradox-curieux.pdf` is the supplied Curieux paper, preserved byte for byte and available to read or download. Alternate drafts remain local and are not served.
+- The [published article opens at page 240 of the full issue PDF](https://www.curieuxreview.com/_files/ugd/60ed3c_0cc2a89fffda46189ad3fb2b35725633.pdf#page=240).
+- `public/papers/the-stillness-paradox-curieux.pdf` is the author’s nine-page manuscript, available to read or download.
 - `survey-data.csv` is the local source export and contains an optional contact field. It must not be copied into public assets or offered for download.
 - `lib/study.ts` contains the public aggregate counts. The paper’s idea-generation and screen-use percentages differ from the CSV; the site explicitly documents the correction.
 - Former interview and recruitment routes redirect to the completed-study documentation.

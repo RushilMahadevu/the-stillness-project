@@ -7,12 +7,7 @@ export function Footer() {
         <Link className="site-wordmark" href="/">
           The Stillness Project
         </Link>
-        <p>
-          An independent survey study of quiet moments
-          <br />
-          and the pressure to keep going.
-        </p>
-        <span className="eyebrow">Study concluded · Paper written</span>
+        <p>Research by Rushil Mahadevu</p>
       </div>
       <nav aria-label="Footer navigation">
         <Link href="/report">The paper</Link>
@@ -21,8 +16,10 @@ export function Footer() {
         <Link href="/contact">Contact</Link>
       </nav>
       <p className="footer-credit">
-        Research by Rushil Mahadevu
-        <br />© {new Date().getFullYear()}
+        Icons from{" "}
+        <a href="https://pixeliconlibrary.com/">Pixel Icon Library</a> by
+        HackerNoon ·{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
       </p>
     </footer>
   )

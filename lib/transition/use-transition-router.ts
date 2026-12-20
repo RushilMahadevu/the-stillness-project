@@ -24,7 +24,10 @@ export function useTransitionRouter() {
 
   const triggerTransition = useCallback(
     (cb: () => void, { onTransitionReady }: TransitionOptions = {}) => {
-      if ("startViewTransition" in document) {
+      if (
+        "startViewTransition" in document &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
         const transition = document.startViewTransition(
           () =>
             new Promise<void>((resolve) => {

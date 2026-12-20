@@ -3,22 +3,36 @@ export const study = {
   title:
     "The Stillness Paradox: Productivity Guilt, Digital Friction, and Solitude Across Generations",
   author: "Rushil Mahadevu",
+  publication: {
+    journal: "The Curieux Review",
+    issue: "Issue 14, Part 3",
+    date: "December 2026",
+    pages: "240–247",
+    firstPage: 240,
+    issuePages: 615,
+    issueListing: "https://www.curieuxreview.com/fall-winter-2026",
+    issuePdf:
+      "https://www.curieuxreview.com/_files/ugd/60ed3c_0cc2a89fffda46189ad3fb2b35725633.pdf",
+  },
   findings: [
     {
       value: "82.6%",
       count: 90,
+      shortLabel: "Rest guilt",
       label: "Feel guilty about resting",
       detail: "Reported productivity guilt sometimes, often, or almost always.",
     },
     {
       value: "73.4%",
       count: 80,
+      shortLabel: "Device use",
       label: "Report 3+ hours on devices",
       detail: "Daily, for non-work purposes. Screen time was self-reported.",
     },
     {
       value: "68.8%",
       count: 75,
+      shortLabel: "Insights",
       label: "Recall an insight in stillness",
       detail:
         "Said a quiet moment led to an important personal insight once or more.",

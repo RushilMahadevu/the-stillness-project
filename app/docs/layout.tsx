@@ -9,7 +9,7 @@ export default function Documents({
   children: React.ReactNode
 }>) {
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="docs-site mx-auto max-w-7xl">
       <div className="flex items-start gap-6 lg:gap-12 xl:gap-16">
         <Sidebar />
         <div className="min-h-[calc(100vh-8rem)] flex-1 py-6 md:flex-[6] lg:py-8">

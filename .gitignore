@@ -47,3 +47,6 @@ PAPER.MD
 
 # The local response export contains optional contact information.
 /survey-data.csv
+
+# The Skills CLI installs the project-local Taste kit here.
+/.agents/skills/design-taste-frontend/

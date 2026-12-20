@@ -4,6 +4,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Navigations } from "@/settings/navigation"
 
+import { PixelIcon } from "@/components/ui/pixel-icon"
+
 export function NavigationLinks({
   isSheet = false,
   onNavigate,
@@ -31,21 +33,7 @@ export function NavigationLinks({
             onClick={onNavigate}
             title={item.href === "/" ? "Home" : undefined}
           >
-            {item.href === "/" && (
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
-              </svg>
-            )}
+            {item.href === "/" && <PixelIcon name="home" />}
             <span>{item.title}</span>
           </Link>
         )

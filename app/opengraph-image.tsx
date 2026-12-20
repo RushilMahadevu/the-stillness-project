@@ -1,99 +1,77 @@
 import { ImageResponse } from "next/og"
 
+import { study } from "@/lib/study"
+
 export const alt =
-  "The Stillness Project — a completed survey study by Rushil Mahadevu"
+  "The Stillness Paradox, independent survey research by Rushil Mahadevu"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 export default function OpenGraphImage() {
+  const finding = study.findings[0]
+
   return new ImageResponse(
     (
       <div
         style={{
           width: "100%",
           height: "100%",
-          background: "#f6f5ef",
-          color: "#28392f",
           display: "flex",
-          padding: "64px",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "space-between",
+          padding: 70,
+          background: "#193e9e",
+          color: "#f4f8ff",
         }}
       >
-        <div style={{ display: "flex", fontSize: 19, letterSpacing: 3 }}>
-          THE STILLNESS PROJECT
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            fontFamily: "serif",
-            fontSize: 92,
-            lineHeight: 1.08,
-            letterSpacing: -4,
-          }}
-        >
-          <span>Making room</span>
-          <span style={{ color: "#526b49", fontStyle: "italic" }}>
-            for stillness.
+        <div style={{ display: "flex", flexDirection: "column", width: 640 }}>
+          <span style={{ color: "#dbe8ff", fontSize: 23 }}>
+            Independent survey research
+          </span>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              marginTop: 24,
+              marginBottom: 28,
+              fontSize: 87,
+              lineHeight: 1,
+              letterSpacing: -4,
+            }}
+          >
+            <span>The Stillness</span>
+            <span style={{ color: "#b9d4ff" }}>Paradox</span>
+          </div>
+          <span style={{ fontSize: 22 }}>
+            Rushil Mahadevu · {study.respondents} survey responses
           </span>
         </div>
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            fontSize: 21,
-            color: "#60685e",
+            flexDirection: "column",
+            width: 370,
+            padding: 28,
+            background: "#0e234f",
+            color: "#b9d4ff",
           }}
         >
-          <span>109 survey responses · Study concluded · Paper written</span>
-          <span>Rushil Mahadevu</span>
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            display: "flex",
-            right: 90,
-            top: 135,
-            width: 290,
-            height: 290,
-            borderRadius: "50%",
-            border: "1px solid #bcc5ae",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+          <span style={{ fontSize: 62 }}>{finding.value}</span>
+          <span style={{ fontSize: 19 }}>{finding.label}</span>
           <div
-            style={{
-              display: "flex",
-              width: 210,
-              height: 210,
-              borderRadius: "50%",
-              border: "1px solid #a6b395",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+            style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 22 }}
           >
-            <div
-              style={{
-                display: "flex",
-                width: 130,
-                height: 130,
-                borderRadius: "50%",
-                border: "1px solid #8d9f7c",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
+            {Array.from({ length: study.respondents }, (_, index) => (
               <div
+                key={index}
                 style={{
-                  width: 50,
-                  height: 50,
-                  borderRadius: "50%",
-                  background: "#75836a",
+                  width: 13,
+                  height: 13,
+                  border: "1px solid #b9d4ff",
+                  background: index < finding.count ? "#b9d4ff" : "transparent",
                 }}
               />
-            </div>
+            ))}
           </div>
         </div>
       </div>

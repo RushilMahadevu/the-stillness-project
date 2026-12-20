@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import localFont from "next/font/local"
 import { GoogleTagManager } from "@next/third-parties/google"
 
 import { Settings } from "@/lib/meta"
@@ -8,10 +8,20 @@ import { Navbar } from "@/components/navigation/navbar"
 import { Providers } from "@/components/providers"
 
 import "@/styles/globals.css"
+import "@/styles/journal.css"
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans.woff2",
+  variable: "--font-body",
+  weight: "400 700",
+  display: "swap",
+})
+
+const pixelify = localFont({
+  src: "./fonts/pixelify-sans.ttf",
+  variable: "--font-pixel",
+  weight: "400 700",
+  display: "swap",
 })
 
 const baseUrl = Settings.metadataBase
@@ -55,10 +65,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       {Settings.gtmconnected && <GoogleTagManager gtmId={Settings.gtm} />}
-      <body className={`${inter.variable} font-regular`}>
+      <body className={`${instrumentSans.variable} ${pixelify.variable}`}>
         <Providers>
           <Navbar />
-          <main id="main-content" className="h-auto px-5 sm:px-8">
+          <main id="main-content" tabIndex={-1} className="h-auto px-5 sm:px-8">
             {children}
           </main>
           <Footer />

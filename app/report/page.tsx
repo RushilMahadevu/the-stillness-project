@@ -3,10 +3,11 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { study } from "@/lib/study"
+import { PixelIcon } from "@/components/ui/pixel-icon"
 
 export const metadata: Metadata = {
   title: "The Paper | The Stillness Project",
-  description: study.title,
+  description: `${study.title}. Published in ${study.publication.journal}, ${study.publication.issue}, ${study.publication.date}.`,
   alternates: { canonical: "/report" },
 }
 const sections = [
@@ -47,104 +48,99 @@ const sections = [
   },
 ]
 export default function Report() {
+  const publication = study.publication
+
   return (
     <div className="research-site">
-      <header className="page-intro report-intro">
-        <p className="eyebrow">Curieux paper / Completed survey study</p>
-        <h1>
-          The Stillness
-          <br />
-          <em>Paradox.</em>
-        </h1>
-        <p className="report-subtitle">
-          Productivity Guilt, Digital Friction, and Solitude Across Generations
-        </p>
-        <div className="paper-byline">
-          <span>Rushil Mahadevu</span>
-          <span>Independent Student Researcher</span>
-          <span>109 survey responses</span>
-        </div>
-        <div className="study-actions">
-          <a
-            className="study-button"
-            href="/papers/the-stillness-paradox-curieux.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read the Curieux paper (PDF) ↗
-          </a>
-          <a
-            className="text-link"
-            href="/papers/the-stillness-paradox-curieux.pdf"
-            download
-          >
-            Download PDF ↓
-          </a>
-          <Link className="text-link" href="/progress">
-            View verified findings →
-          </Link>
-        </div>
-      </header>
-      <section className="paper-reader" aria-labelledby="paper-reader-title">
-        <div className="paper-reader-heading">
-          <h2 id="paper-reader-title">The Curieux paper</h2>
-          <p>September 2026 · 9 pages · PDF</p>
-        </div>
-        <a
-          className="paper-preview"
-          href="/papers/the-stillness-paradox-curieux.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open the complete nine-page Curieux paper PDF"
+      <div className="blue-screen interior-screen report-opening">
+        <header className="page-intro report-intro">
+          <h1>The Stillness Paradox</h1>
+          <p className="report-subtitle">
+            Productivity Guilt, Digital Friction, and Solitude Across
+            Generations
+          </p>
+          <div className="paper-byline">
+            <span>Rushil Mahadevu</span>
+          </div>
+          <p className="publication-details">
+            <a className="text-link" href={publication.issueListing}>
+              {publication.journal}
+            </a>
+            <span>
+              {publication.date} · {publication.issue} · pp. {publication.pages}
+            </span>
+          </p>
+          <div className="study-actions">
+            <a
+              className="study-button"
+              href={`${publication.issuePdf}#page=${publication.firstPage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read in the journal ↗
+            </a>
+            <a
+              className="text-link"
+              href="/papers/the-stillness-paradox-curieux.pdf"
+              download
+            >
+              Download manuscript ↓
+            </a>
+            <Link className="text-link" href="/progress">
+              View findings →
+            </Link>
+          </div>
+          <p className="publication-link-note">
+            The paper starts on page {publication.firstPage} of the{" "}
+            {publication.issuePages}-page issue PDF.
+          </p>
+        </header>
+        <section
+          className="window-frame paper-reader"
+          aria-labelledby="paper-reader-title"
         >
-          <Image
-            src="/papers/the-stillness-paradox-curieux-preview.png"
-            alt="First page of The Stillness Paradox, the Curieux paper by Rushil Mahadevu"
-            width={928}
-            height={1200}
-            sizes="(max-width: 760px) 100vw, 700px"
-          />
-        </a>
-        <p className="data-note">
-          Preview of page 1.{" "}
-          <a
-            className="text-link"
-            href="/papers/the-stillness-paradox-curieux.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read the complete nine-page PDF ↗
-          </a>{" "}
-          or{" "}
-          <a
-            className="text-link"
-            href="/papers/the-stillness-paradox-curieux.pdf"
-            download
-          >
-            download a copy ↓
-          </a>
-          .
-        </p>
-      </section>
+          <header className="window-titlebar">
+            <h2 id="paper-reader-title">
+              <PixelIcon name="book" /> Manuscript preview
+            </h2>
+            <p>9 pages · PDF</p>
+          </header>
+          <div className="window-screen paper-reader-screen">
+            <a
+              className="paper-preview"
+              href="/papers/the-stillness-paradox-curieux.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the nine-page author manuscript PDF"
+            >
+              <Image
+                src="/papers/the-stillness-paradox-curieux-preview.png"
+                alt="First page of Rushil Mahadevu’s manuscript, The Stillness Paradox"
+                width={928}
+                height={1200}
+                sizes="(max-width: 760px) 70vw, 310px"
+              />
+            </a>
+          </div>
+        </section>
+      </div>
       <aside className="source-note">
-        <p className="eyebrow">About the paper and web summary</p>
+        <p className="eyebrow">About the survey results</p>
         <p>
-          The PDF above is the supplied Curieux paper, preserved unchanged. It
-          lists The Curieux Review as its target journal. Journal acceptance and
-          peer review are not confirmed. The text below is a descriptive web
-          summary of the survey study.
+          The sections below summarize the study using counts checked against
+          the survey export.
         </p>
         <details>
           <summary>Survey calculation notes</summary>
           <p>
             The web findings use counts checked against the 109-row survey
             export. For non-work device use of three or more hours, the CSV
-            gives 80 responses (73.4%); the PDF reports 74.3%. The best-ideas
-            question gives 50.5% for routine tasks, unrelated activities, or
-            walking, or 61.5% including “when quiet and still.” The separate
-            personal-insight question gives 68.8%. These questions should be
-            distinguished. The survey is descriptive and does not establish
-            causal or neurological effects.
+            gives 80 responses (73.4%), and the published article reports 74.3%.
+            The best-ideas question gives 50.5% for routine tasks, unrelated
+            activities, or walking, or 61.5% including “when quiet and still.”
+            The separate personal-insight question gives 68.8%. These questions
+            should be distinguished. The survey is descriptive and does not
+            establish causal or neurological effects.
           </p>
         </details>
       </aside>
@@ -167,19 +163,15 @@ export default function Report() {
           <section id="source">
             <h2>Source & citation</h2>
             <p>
-              Source: the supplied Curieux paper PDF and 109-row survey CSV.
-              Only aggregate results appear on this site. The raw export
+              The sources are the published article and the 109-row survey
+              export. Only aggregate results appear on this site. The raw export
               includes contact information and is not offered as a public
               download.
             </p>
             <blockquote>
-              Mahadevu, R. <em>{study.title}.</em> The Stillness Project.
-              Research manuscript.
+              Mahadevu, R. (2026). {study.title}. <em>{publication.journal}</em>
+              , {publication.issue}, {publication.pages}.
             </blockquote>
-            <p>
-              The Curieux paper PDF includes the author’s literature references.
-              No DOI, journal acceptance, or publication date is asserted here.
-            </p>
           </section>
         </article>
       </div>
