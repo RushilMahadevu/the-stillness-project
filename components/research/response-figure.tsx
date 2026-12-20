@@ -1,15 +1,21 @@
 "use client"
 
-import { useId, useState } from "react"
+import type { CSSProperties } from "react"
+import { useId } from "react"
 
 import { study } from "@/lib/study"
 import { PixelIcon } from "@/components/ui/pixel-icon"
 
 const responses = Array.from({ length: study.respondents }, (_, index) => index)
 
-export function ResponseFigure() {
+export function ResponseFigure({
+  selectedIndex,
+  onSelect,
+}: {
+  selectedIndex: number
+  onSelect: (index: number) => void
+}) {
   const group = useId()
-  const [selectedIndex, setSelectedIndex] = useState(0)
   const finding = study.findings[selectedIndex]
 
   return (
@@ -34,7 +40,7 @@ export function ResponseFigure() {
               type="radio"
               name={group}
               checked={selectedIndex === index}
-              onChange={() => setSelectedIndex(index)}
+              onChange={() => onSelect(index)}
             />
             <span>{option.shortLabel}</span>
           </label>
@@ -42,24 +48,37 @@ export function ResponseFigure() {
       </fieldset>
 
       <div className="window-screen response-screen">
-        <div className="response-result" aria-live="polite" aria-atomic="true">
-          <p className="response-value" key={finding.value}>
-            {finding.value}
-          </p>
-          <p>
-            <strong>
-              {finding.label} · {finding.count} of {study.respondents}
-            </strong>
-          </p>
-          <p>{finding.detail}</p>
-        </div>
-
-        <div className="response-dots" aria-hidden="true">
-          {responses.map((index) => (
-            <span key={index} data-filled={index < finding.count} />
+        <div className="response-result">
+          {study.findings.map((item, index) => (
+            <div
+              className="response-reading"
+              data-active={selectedIndex === index}
+              aria-hidden={selectedIndex !== index}
+              key={item.label}
+            >
+              <p className="response-value">{item.value}</p>
+              <p>
+                <strong>
+                  {item.label} · {item.count} of {study.respondents}
+                </strong>
+              </p>
+              <p>{item.detail}</p>
+            </div>
           ))}
         </div>
-        <p className="response-key">Each square represents one response.</p>
+
+        <div className="response-visual">
+          <div className="response-dots" aria-hidden="true">
+            {responses.map((index) => (
+              <span
+                key={index}
+                data-filled={index < finding.count}
+                style={{ "--response-cell": index } as CSSProperties}
+              />
+            ))}
+          </div>
+          <p className="response-key">Each square represents one response.</p>
+        </div>
       </div>
     </section>
   )

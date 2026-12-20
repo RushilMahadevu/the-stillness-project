@@ -4,15 +4,14 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { PixelIcon } from "@/components/ui/pixel-icon"
-import { MobileMenu } from "@/components/navigation/mobile-menu"
 import { NavigationLinks } from "@/components/navigation/navigation-links"
-import { ModeToggle } from "@/components/navigation/theme-toggle"
+import { SiteMenu } from "@/components/navigation/site-menu"
 
 export function Navbar() {
   const pathname = usePathname()
   const home = pathname === "/"
   const [pastIntro, setPastIntro] = useState(false)
+  const revealed = !home || pastIntro
 
   useEffect(() => {
     if (!home) {
@@ -25,7 +24,7 @@ export function Navbar() {
 
     const observer = new IntersectionObserver(
       ([entry]) => setPastIntro(!entry.isIntersecting),
-      { rootMargin: "-88px 0px 0px" }
+      { rootMargin: "144px 0px 0px" }
     )
     observer.observe(intro)
     return () => observer.disconnect()
@@ -38,24 +37,16 @@ export function Navbar() {
       </a>
       <header
         className={home ? "site-header site-header-home" : "site-header"}
-        data-revealed={!home || pastIntro}
-        inert={home && !pastIntro}
+        data-revealed={revealed}
+        inert={!revealed}
       >
         <div className="site-header-inner">
           <Link className="site-wordmark" href="/">
-            <span className="brand-mark">
-              <PixelIcon name="save" />
-            </span>
-            <span>The Stillness Project</span>
+            The Stillness Project
           </Link>
-          <nav className="desktop-navigation" aria-label="Main navigation">
-            <NavMenu />
-          </nav>
-          <div className="header-tools">
-            <ModeToggle />
-            <MobileMenu />
-          </div>
+          <SiteMenu visible={revealed} />
         </div>
+        {home && <div className="home-scroll-progress" aria-hidden="true" />}
       </header>
     </>
   )
