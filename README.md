@@ -1,5 +1,7 @@
 # The Stillness Project
 
+[Explore the survey findings](https://the-stillness-project.vercel.app/) · [Read the paper](https://the-stillness-project.vercel.app/report)
+
 A completed survey study by Rushil Mahadevu exploring stillness, productivity guilt, and digital distraction. The study analyzed 109 responses to a 23-question online survey. Analysis is complete and a paper has been written; participation is closed.
 
 The Curieux Review published the paper in December 2026, Issue 14, Part 3, pages 240–247. The site links to the published article and presents a summary, verified aggregate findings, methodology, and privacy information.
